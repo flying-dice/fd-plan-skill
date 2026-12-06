@@ -1,8 +1,8 @@
-# product-requirements-skill
+# fd-plan-skill
 
-The `product-requirements` agent skill.
+The `fd-plan` agent skill.
 
-A general-purpose agent skill for product requirements, for any product or repository. It turns briefs, feedback,
+The planning skill of the [fd skills](#the-fd-skills). A general-purpose agent skill for product requirements, for any product or repository. It turns briefs, feedback,
 research and existing behavior into user stories, acceptance criteria, non-functional requirements, designs and
 decisions, and keeps work tied to them. It tells an agent how to
 
@@ -25,11 +25,30 @@ and `vault/` (`index.md.j2`, `story.md.j2`, `design.md.j2`, `decision.md.j2`, an
 refuses wikilinks:
 
 ```sh
-python3 -I .agents/skills/product-requirements/scripts/check_links.py requirements
+python3 -I .agents/skills/fd-plan/scripts/check_links.py requirements
 ```
 
-It pairs with the [fd-coding](https://github.com/flying-dice/fd-coding-skill) skill, which specifies the code by the
-same user stories.
+## The fd skills
+
+Three skills that work as one: plan, build, review.
+
+- [fd-plan](https://github.com/flying-dice/fd-plan-skill) (this skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
+- [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
+- [fd-review](https://github.com/flying-dice/fd-review-skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
+
+Stories written with fd-plan are what fd-build specifies and tests, and what fd-review checks a change against.
+To install all three in a project:
+
+```sh
+mkdir -p .claude/skills
+for s in plan build review; do
+  git submodule add https://github.com/flying-dice/fd-$s-skill.git .agents/skills/fd-$s
+  ln -s ../../.agents/skills/fd-$s .claude/skills/fd-$s
+done
+git add .gitmodules .agents/skills .claude/skills
+git commit -m "Add the fd-plan, fd-build and fd-review skills"
+```
+
 
 ## Install it in a project
 
@@ -37,11 +56,11 @@ The repository is one skill. Add it as a submodule in the shared skills folder, 
 link it for Claude Code, which reads `.claude/skills`:
 
 ```sh
-git submodule add https://github.com/flying-dice/product-requirements-skill.git .agents/skills/product-requirements
+git submodule add https://github.com/flying-dice/fd-plan-skill.git .agents/skills/fd-plan
 mkdir -p .claude/skills
-ln -s ../../.agents/skills/product-requirements .claude/skills/product-requirements
-git add .gitmodules .agents/skills/product-requirements .claude/skills/product-requirements
-git commit -m "Add the product-requirements skill"
+ln -s ../../.agents/skills/fd-plan .claude/skills/fd-plan
+git add .gitmodules .agents/skills/fd-plan .claude/skills/fd-plan
+git commit -m "Add the fd-plan skill"
 ```
 
 Agents that read `.agents/skills` (Codex and others) find it there; Claude Code finds it through the link.
@@ -52,7 +71,7 @@ Anyone cloning the project gets the skill with
 ```sh
 git clone --recurse-submodules <project repository>
 # or, in an existing clone
-git submodule update --init .agents/skills/product-requirements
+git submodule update --init .agents/skills/fd-plan
 ```
 
 ## Update it
@@ -60,9 +79,9 @@ git submodule update --init .agents/skills/product-requirements
 A project pins one commit of the skill. To move it to the latest:
 
 ```sh
-git submodule update --remote .agents/skills/product-requirements
-git add .agents/skills/product-requirements
-git commit -m "Update the product-requirements skill"
+git submodule update --remote .agents/skills/fd-plan
+git add .agents/skills/fd-plan
+git commit -m "Update the fd-plan skill"
 ```
 
 To pick up a pin someone else committed, run `git pull` and then `git submodule update`.
@@ -70,9 +89,9 @@ To pick up a pin someone else committed, run `git pull` and then `git submodule 
 ## Remove it
 
 ```sh
-git rm .agents/skills/product-requirements .claude/skills/product-requirements
-rm -rf .git/modules/.agents/skills/product-requirements
-git commit -m "Remove the product-requirements skill"
+git rm .agents/skills/fd-plan .claude/skills/fd-plan
+rm -rf .git/modules/.agents/skills/fd-plan
+git commit -m "Remove the fd-plan skill"
 ```
 
 ## Change the skill
