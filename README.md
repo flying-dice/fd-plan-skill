@@ -17,6 +17,8 @@ decisions, and keeps work tied to them. It tells an agent how to
 - lay out a linked Markdown vault in `requirements/` (index, `stories/`, `designs/`, `decisions/`) from Jinja2
   templates, with relative links only, checked by `scripts/check_links.py`;
 - produce the same content as a single page for Confluence or a chat draft;
+- hand the settled stories over to fd-build, which turns each acceptance criterion into Gherkin scenarios before any
+  code;
 - keep the skill itself current as processes change and findings come in.
 
 [`SKILL.md`](SKILL.md) is the skill. [`assets/`](assets) holds the templates: `requirements.md.j2` (the single page)
@@ -36,7 +38,8 @@ Three skills that work as one: plan, build, review.
 - [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
 - [fd-review](https://github.com/flying-dice/fd-review-skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
 
-Stories written with fd-plan are what fd-build specifies and tests, and what fd-review checks a change against.
+Stories and acceptance criteria written with fd-plan are what fd-build turns into `.feature` files before the code,
+and what fd-review checks a change against.
 To install all three in a project:
 
 ```sh

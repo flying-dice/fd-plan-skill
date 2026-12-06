@@ -44,6 +44,10 @@ For Jinja2, load templates from `assets/` and use the variable names in each fil
 
 For Confluence, use the [single-page template](assets/requirements.md.j2) as the content structure and the connected Confluence tools for the requested page or space. Follow the connector's authoring guidance and put the primary mockup or API proposal first in Design. Use the same template for an inline draft when the user requests chat output or leaves the destination open.
 
+## Hand over to fd-build
+
+The plan is done when its stories and acceptance criteria are settled enough to build against. Building starts with the `fd-build` skill, whose first step turns them into Gherkin `.feature` files before any code: one feature per story, in the user's voice, linking the story page, and each acceptance criterion as one or more scenarios run against the built product as a black box. Write each criterion so it can become a scenario: one observable outcome, concrete enough to check. When writing the features shows a criterion is unclear or missing, fix it here first, then the feature.
+
 ## Keep this skill current
 
 When a piece of work changes how requirements are written or turns up something the next author should know, update the skill in its own repository, [flying-dice/fd-plan-skill](https://github.com/flying-dice/fd-plan-skill), never inside a project's `.agents/skills/fd-plan` submodule. Push to `main`, then bump the submodule in the project you are working in (`git submodule update --remote .agents/skills/fd-plan`).
